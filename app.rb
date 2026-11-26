@@ -23,7 +23,8 @@ class App < Sinatra::Base
         description = params["beskrivning"]
         status = params["satus"]
         category = params["kategori_id"]
-        
+        db.execute("")
+
 
 end
 
