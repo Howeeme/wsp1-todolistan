@@ -13,26 +13,41 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/todo' do        
+    get '/todos' do 
+        @todos = db.execute('SELECT todos.*, kategorier.namn AS kategori_namn FROM todos INNER JOIN kategorier ON kategori_id = kategorier.id ORDER BY kategori_id ')   
+        ap @todos    
         erb(:'todos/index')
     end
 
-    post '/todo' do
+    get '/kategorier' do
+        @kategorier = db.execute('SELECT * FROM kategorier')
+        ap @kategorier
+        erb(:'kategorier/index')
+    end
+
+    get '/todos/new' do
+      @kategorier = db.execute('SELECT * FROM kategorier')
+      ap @todos
+      erb(:"todos/new")
+    end
+
+    post '/todos/:id/delete' do |id|
+        db.execute("DELETE FROM todos WHERE id = ?" , id)
+        redirect("/todos")
+    end
+
+
+    post '/todos' do
         ap params
         name = params["namn"]
         description = params["beskrivning"]
         status = params["satus"]
         category = params["kategori_id"]
-        db.execute("")
+        db.execute("INSERT INTO todos (namn, beskrivning, status, kategori_id) VALUES(?,?,?,?)", [name, description, status, category] )
+    end
 
+    
 
 end
 
-    post '/fruits' do
-      ap params
-      f_name = params["fruit_name"]
-      f_tastiness = params["fruit_tastiness"]
-      f_description = params["fruit_description"]
-      f_category = params["category_id"]
-      db.execute("INSERT INTO products (name, tastiness, description, category_id) VALUES(?,?,?,?)",  [f_name, f_tastiness, f_description, f_category] )
-      redirect("/fruits")
+

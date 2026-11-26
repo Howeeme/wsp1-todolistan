@@ -6,6 +6,7 @@ db = SQLite3::Database.new(DB_PATH)
 puts "Använder databasen: #{DB_PATH}"
 puts "🧹 Tar bort gamla tabeller..."
 db.execute('DROP TABLE IF EXISTS todos')
+db.execute('DROP TABLE IF EXISTS kategorier')
 
 puts "🧱 Skapar tabeller..."
 db.execute('CREATE TABLE todos (
