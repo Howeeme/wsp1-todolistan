@@ -1,2 +1,30 @@
-edit a todo
-fixa kategorier
+<h2> Ändra din Todo </h2>
+
+<form action="/todos/<%= @todos['id']%>/update" method="post">
+    
+    <label>Namn
+        <input type="text" name="namn" value="<%= @todos['namn']%>">
+    </label>
+
+    <br>
+
+    <label>Beskrivning
+        <input type="text" name="beskrivning" value="<%= @todos['beskrivning']%>">
+    </label>
+
+    <br>
+
+    <select name="kategori_id">
+        <% @kategorier.each do |kategori| %>
+            <option value="<%= kategori['id'] %>"><%= kategori['namn'] %></option>
+        <% end %>
+    </select>
+
+    <br>
+
+    <input type="submit" value="uppdatera">
+    
+</form>
+
+
+

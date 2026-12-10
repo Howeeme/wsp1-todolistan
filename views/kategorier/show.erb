@@ -1,0 +1,14 @@
+<h2> <%= @kategorier['namn'] %> </h2>
+
+<h2> Todos i den här kategorin </h2>
+
+<ul>
+    <% @todos.each do |todo|%>
+        <li>
+            <a href="/todos/<%= todo['id']%>">
+                <%= todo["namn"] %>
+            </a>
+        </li>
+    <% end %>
+</ul>
+

@@ -1,16 +1,16 @@
-
-
 <% @todos.each do |todo|%>
-	
 
-		<li>
+	<li>
 		<h2><%= todo["namn"]%></h2>
 		<h4><%= todo["beskrivning"]%></h4>
 		<p><%= todo["kategori_namn"]%></p>
+
+		<a class="edit" href="/todos/<%=todo["id"]%>/edit">Ändra</a>
+
 		<form class="delete" action="/todos/<%=todo["id"]%>/delete" method="post">
 			<input type="submit" value="Ta bort">
 		</form>
-		<a class="edit" href="/todos/<%=todo["id"]%>/edit">Ändra</a>
+
 			<%if todo["status"] == 0%>
 			<form action="/todos/<%=todo["id"]%>/status_complete" method="post">
 				<input type="submit" value="Färdig">
@@ -18,11 +18,12 @@
 			<% else %>
 			<form action="/todos/<%=todo["id"]%>/status_incomplete" method="post">
 				<input type="submit" value="ofärdig">
-				</form>
+			</form>
 			<% end %>
 
-		</li>
-
+	</li>
+	<br>
+	<br>
 
 <%end%>
 

@@ -1,1 +1,14 @@
-kategorier
+<h2>Alla våra kategorier</h2>
+
+<ul>
+    <% @kategorier.each do |kategori| %>
+    <li>
+        <a href="/kategorier/<%= kategori['id']%>">
+            <%=kategori['namn']%>
+        </a>
+    </li>
+    <% end %>
+</ul>
+
+
+
