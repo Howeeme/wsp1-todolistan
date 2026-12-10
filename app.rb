@@ -25,6 +25,7 @@ class App < Sinatra::Base
         erb(:'kategorier/index')
     end
 
+
     get '/todos/new' do
       @kategorier = db.execute('SELECT * FROM kategorier')
       ap @todos
@@ -32,10 +33,19 @@ class App < Sinatra::Base
     end
 
     post '/todos/:id/delete' do |id|
-        db.execute("DELETE FROM todos WHERE id = ?" , id)
+        db.execute("DELETE FROM todos WHERE id =?" , id)
         redirect("/todos")
     end
 
+    post '/todos/:id/status_complete' do |id|
+        db.execute("UPDATE todos SET status=1 WHERE id =?" , id)
+        redirect("/todos")
+    end
+
+    post '/todos/:id/status_incomplete' do |id|
+        db.execute("UPDATE todos SET status=0 WHERE id =?" , id)
+        redirect("/todos")
+    end
 
     post '/todos' do
         ap params
@@ -44,6 +54,7 @@ class App < Sinatra::Base
         status = params["satus"]
         category = params["kategori_id"]
         db.execute("INSERT INTO todos (namn, beskrivning, status, kategori_id) VALUES(?,?,?,?)", [name, description, status, category] )
+        redirect("/todos")
     end
 
     

@@ -1,1 +1,19 @@
-gör en ny todo
+<H2> lägg till en ny Todo </H2>
+
+
+<form action="/todos" method="post">
+    <label>Namn <input type="text" name="namn"></label>
+    <br>
+    <label>Beskrivning <input type="text" name="beskrivning"></label>
+    <br>
+    <select name="kategori_id">
+        <% @kategorier.each do |kategori| %>
+        <option value="<%= kategori['id'] %>"><%= kategori['namn'] %></option>
+        <% end %>
+    </select>
+    <br>
+    
+    <input type="submit" value="spara">
+</form>
+
+LÄGG TILL FÖR STATUS

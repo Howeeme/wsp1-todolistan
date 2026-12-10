@@ -1,7 +1,7 @@
 
 
 <% @todos.each do |todo|%>
-	<div>
+	
 
 		<li>
 		<h2><%= todo["namn"]%></h2>
@@ -14,15 +14,16 @@
 			<%if todo["status"] == 0%>
 			<form action="/todos/<%=todo["id"]%>/status_complete" method="post">
 				<input type="submit" value="Färdig">
+			</form>
 			<% else %>
 			<form action="/todos/<%=todo["id"]%>/status_incomplete" method="post">
 				<input type="submit" value="ofärdig">
+				</form>
 			<% end %>
 
 		</li>
 
 
 <%end%>
-
 
 
