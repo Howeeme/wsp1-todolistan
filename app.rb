@@ -14,7 +14,11 @@ class App < Sinatra::Base
     end
 
     get '/todos' do 
-        @todos = db.execute('SELECT todos.*, kategorier.namn AS kategori_namn FROM todos INNER JOIN kategorier ON kategori_id = kategorier.id ORDER BY kategori_id ')   
+        @todos = db.execute(
+            'SELECT todos.*, kategorier.namn AS kategori_namn 
+            FROM todos 
+            INNER JOIN kategorier 
+            ON kategori_id = kategorier.id ORDER BY kategori_id ')   
         ap @todos    
         erb(:'todos/index')
     end
